@@ -82,7 +82,7 @@ nav a:hover,nav a:focus-visible{color:var(--navy)}
     <div class="avatar"><img src="photo.jpg" alt="Diyana Yusry" onerror="this.remove()"><span aria-hidden="true">DY</span></div>
     <h1>Diyana Yusry</h1>
     <p class="role">Industrial Engineer</p>
-    <p class="org">AI applications for manufacturing, Singapore</p>
+    <p class="org">Deploying and adopting AI applications in manufacturing, Singapore</p>
     <p class="role">MSc student, Design and AI for Enterprise</p>
     <p class="org">Singapore University of Technology and Design</p>
     <p class="mail">email: diyanayusry@gmail.com</p>
@@ -103,7 +103,7 @@ nav a:hover,nav a:focus-visible{color:var(--navy)}
         <h2 class="sh">About me</h2>
         <div class="txt">
           <p>I deploy AI applications that take the routine work off engineers. Much of an engineer’s week goes to matching parts lists to process steps, searching documents, re-keying data and assembling the same studies again. That work is necessary, but it is not where engineering judgement is needed.</p>
-          <p>I am an industrial engineer in electronics manufacturing, working on new product introduction, and I am studying for an MSc in Design and Artificial Intelligence for Enterprise at SUTD. I learn by building on the line: more than ten tools so far, each aimed at a routine task. Where AI fits, it suggests and the engineer decides, and the tool keeps a record of both so its accuracy can be measured. Where a task needs the same answer every time, it stays in plain code.</p>
+          <p>I am an industrial engineer in electronics manufacturing, and I am studying for an MSc in Design and Artificial Intelligence for Enterprise at SUTD. I learn by building on the line: more than ten tools so far, each aimed at a routine task. Where AI fits, it suggests and the engineer decides, and the tool keeps a record of both so its accuracy can be measured. Where a task needs the same answer every time, it stays in plain code.</p>
           <p>Before this I spent three years with semiconductor capital equipment at Kulicke &amp; Soffa. I hold a B.Eng (Hons) in Mechanical Engineering from Coventry University and the PMP® certification, which shapes how I run each deployment: scoped, tested and handed over.</p>
         </div>
       </div>
@@ -247,14 +247,10 @@ const P=[
  {t:'Process Match & Compare',r:'matching BOM lines to process steps by hand',ai:1,k:'flow',w:'Maps bills of materials to process flows and compares products to find shared and unique steps.',d:'LLMs are good at judgement on messy text, like linking a vague BOM line to a step. They are poor at arithmetic, so takt and loading stay in code. AI suggestions are accepted or rejected by an engineer, and both are logged.'},
  {t:'AI research assistant',r:'searching through controlled documents for answers',ai:1,k:'agent',w:'A Copilot Studio agent that helps engineers find answers in controlled documents.',d:'In a regulated plant, an agent that quotes documents creates uncontrolled copies. I designed it to point to the controlled source instead of reproducing it.'},
  {t:'BOM storage sizer',r:'sizing storage line by line in spreadsheets',ai:0,k:'pallet',w:'Sizes storage space and replenishment needs from BOMs alone, in English or Chinese.',d:'Half the work was reading BOMs correctly. No model helps until the data is right. It gives the same answer as a second, independent sizing tool, so each checks the other.'},
- {t:'Floor simulator',r:'guessing how a line change will behave',ai:0,k:'sim',w:'A discrete-event simulator of a production floor that runs in the browser.',d:'Queues, operators, conveyors and breakdowns, with live bottleneck tracking. I checked it against M/M/1 queueing theory before trusting it on real line ideas.'},
- {t:'Plant performance tracking',r:'compiling efficiency reports by hand each week',ai:0,k:'dash',w:'Downtime and labour-efficiency tracking with access control and an audit trail.',d:'Before analytics or AI, a plant needs one trusted record. The new tool had to reproduce the old calculations exactly before anyone relied on it. Built in C#/.NET and ASP.NET Core.'},
- {t:'Product-family layout',r:'asking around to find material',ai:0,k:'layout',w:'Floor and warehouse re-laid out by product family, with visual standards.',d:'Reached 100% conformance to the target layout, so operators find material without asking.'},
- {t:'Error-proofing at packout',r:'checking entries and printing labels by hand',ai:0,k:'label',w:'Data-entry checks and automatic labels at the end of the line.',d:'Validation blocks a wrong entry at the source, and labels print when the process reaches the right state. Manual touches per label went from three to none.'},
- {t:'Digital maintenance records',r:'filing and searching paper records',ai:0,k:'qr',w:'Paper maintenance records replaced with QR traceability at each asset.',d:'A DMAIC project: time study, waste analysis, then QR records. Processing time fell 75% and record lookup time 87.5%.'}
+ {t:'Floor simulator',r:'guessing how a line change will behave',ai:0,k:'sim',w:'A discrete-event simulator of a production floor that runs in the browser.',d:'Queues, operators, conveyors and breakdowns, with live bottleneck tracking. I checked it against M/M/1 queueing theory before trusting it on real line ideas.'}
 ];
 const cards=document.getElementById('cards'),see=document.getElementById('seeAll');let all=false;
-function render(){cards.innerHTML=(all?P:P.slice(0,6)).map(p=>`<article class="card"><div class="thumb">${thumb(p.k)}</div><div class="cb"><h3>${p.t}${p.ai?'<span class="tag ai">AI</span>':''}</h3><p>${p.w}</p><p class="rm"><b>Removes:</b> ${p.r}</p><details><summary>What deploying it taught me</summary><p>${p.d}</p></details></div></article>`).join('');see.textContent=all?'Show fewer':'See all →';see.setAttribute('aria-expanded',all)}
+function render(){cards.innerHTML=(all?P:P.slice(0,6)).map(p=>`<article class="card"><div class="thumb">${thumb(p.k)}</div><div class="cb"><h3>${p.t}${p.ai?'<span class="tag ai">AI</span>':''}</h3><p>${p.w}</p><p class="rm"><b>Removes:</b> ${p.r}</p><details><summary>What deploying it taught me</summary><p>${p.d}</p></details></div></article>`).join('');see.textContent=all?'Show fewer':'See all →';see.hidden=P.length<=6;see.setAttribute('aria-expanded',all)}
 see.addEventListener('click',()=>{all=!all;render()});
 render();
 const Q=[
@@ -265,12 +261,9 @@ const Q=[
 ];
 const RT=[
  ['Matching parts lists to process steps','Suggests which step each BOM line belongs to and matches steps named differently across products','ai','Accepting or rejecting each match'],
- ['Finding answers in controlled documents','Points the engineer to the right controlled source for a question','ai','Reading the source and making the call'],
- ['Spotting safety hazards in a new process','Suggests likely hazards from the process steps and how units are handled','ai','Confirming hazards and choosing controls'],
  ['Building a feasibility study for each request','Runs capacity, cycle time, headcount, storage and investment through one guided flow','auto','The assumptions and the final recommendation'],
  ['Sizing storage from a parts list','Classifies parts and sizes storage and replenishment from the BOM','auto','Checking classes and site standards'],
- ['Compiling efficiency reports','Collects downtime and labour data into one trusted record with an audit trail','auto','Acting on what the numbers show'],
- ['Checking entries and printing labels','Blocks wrong entries at source and prints labels when the process is ready','auto','Handling the exceptions']
+ ['Compiling efficiency reports','Collects downtime and labour data into one trusted record with an audit trail','auto','Acting on what the numbers show']
 ];
 document.getElementById('rt').insertAdjacentHTML('beforeend',RT.map(r=>`<div class="rrow"><div><b>${r[0]}</b></div><span data-l="What the tool does"><i class="by ${r[2]==='ai'?'ai':''}" style="font-style:normal">${r[2]==='ai'?'AI':'Automation'}</i>${r[1]}</span><span data-l="What the engineer keeps">${r[3]}</span></div>`).join(''));
 document.getElementById('qs').innerHTML=Q.map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join('');
